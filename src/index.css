@@ -1,20 +1,726 @@
+@import './styles/animations.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================================
+   NEXORY · Design Tokens v1.0
+   ============================================================ */
+:root {
+  /* Surfaces */
+  --nx-canvas:        #050505;
+  --nx-canvas-2:      #0a0a0e;
+  --nx-surface-1:     #111114;
+  --nx-surface-2:     #19191f;
+  --nx-surface-3:     #24242b;
+  --nx-glass-surface: rgba(17, 17, 20, 0.78);
+  --nx-glass-surface-2: rgba(25, 25, 31, 0.72);
+  --nx-pop:           rgba(18, 18, 24, 0.96);
+
+  /* Borders */
+  --nx-line:          rgba(255, 255, 255, 0.06);
+  --nx-line-strong:   rgba(255, 255, 255, 0.12);
+  --nx-line-accent:   rgba(124, 92, 255, 0.35);
+
+  /* Text */
+  --nx-text:          #f4f4f7;
+  --nx-text-muted:    #9b9ba8;
+  --nx-text-faint:    #5f5f6e;
+  --nx-text-disabled: #3a3a44;
+
+  /* Accent — brand violet */
+  --nx-accent:        #9356e4;
+  --nx-accent-2:      #7b5cf5;
+  --nx-accent-soft:   rgba(147, 86, 228, 0.16);
+  --nx-accent-hair:   rgba(147, 86, 228, 0.35);
+  --nx-accent-glow:   0 0 56px -8px rgba(147, 86, 228, 0.55);
+  --nx-grad:          linear-gradient(135deg, #9356e4 0%, #7b5cf5 100%);
+
+  /* Semantic */
+  --nx-success:       #3ec98a;
+  --nx-success-soft:  rgba(62, 201, 138, 0.14);
+  --nx-warning:       #f5b454;
+  --nx-warning-soft:  rgba(245, 180, 84, 0.14);
+  --nx-danger:        #ff5d6c;
+  --nx-danger-soft:   rgba(255, 93, 108, 0.14);
+  --nx-info:          #5ec1ff;
+  --nx-info-soft:     rgba(94, 193, 255, 0.14);
+
+  /* Radii */
+  --nx-r-xs:   8px;
+  --nx-r-sm:   12px;
+  --nx-r-md:   16px;
+  --nx-r-lg:   20px;
+  --nx-r-xl:   24px;
+  --nx-r-2xl:  32px;
+  --nx-r-pill: 999px;
+
+  /* Shadows */
+  --nx-shadow-soft: 0 2px 8px rgba(0,0,0,0.25), 0 12px 32px rgba(0,0,0,0.32);
+  --nx-shadow-pop:  0 24px 80px rgba(0,0,0,0.55), 0 4px 12px rgba(0,0,0,0.3);
+
+  /* Typography */
+  --nx-font:      "Geist", -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
+  --nx-font-mono: "Geist Mono", "SF Mono", ui-monospace, monospace;
+
+  /* Density */
+  --nx-gap-row:  10px;
+  --nx-gap-col:  16px;
+  --nx-pad-card: 24px;
+  --nx-setting-row-padding: 18px 20px;
+}
+
+:root[data-density="compact"] {
+  --nx-gap-row: 6px;
+  --nx-gap-col: 12px;
+  --nx-pad-card: 16px;
+  --nx-setting-row-padding: 12px 16px;
+}
+:root[data-density="comfy"] {
+  --nx-gap-row: 14px;
+  --nx-gap-col: 22px;
+  --nx-pad-card: 32px;
+  --nx-setting-row-padding: 24px 24px;
+}
+:root[data-radius="sharp"] {
+  --nx-r-xs: 2px;
+  --nx-r-sm: 4px;
+  --nx-r-md: 6px;
+  --nx-r-lg: 8px;
+  --nx-r-xl: 12px;
+  --nx-r-2xl: 16px;
+}
+:root[data-radius="soft"] {
+  --nx-r-xs: 12px;
+  --nx-r-sm: 16px;
+  --nx-r-md: 20px;
+  --nx-r-lg: 24px;
+  --nx-r-xl: 30px;
+  --nx-r-2xl: 40px;
+}
+:root[data-animations="off"] *,
+:root[data-animations="off"] *::before,
+:root[data-animations="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+  transition-duration: 0.01ms !important;
+}
+.nx-glass {
+  background: var(--nx-surface-1);
+  border: 1px solid var(--nx-line);
+}
+.nx-glass-2 {
+  background: var(--nx-surface-2);
+  border: 1px solid var(--nx-line);
+}
+.nx-pop {
+  background: var(--nx-pop);
+  border: 1px solid var(--nx-line-strong);
+  box-shadow: var(--nx-shadow-pop);
+}
+:root[data-glass="on"] .nx-glass {
+  background: var(--nx-glass-surface);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+:root[data-glass="on"] .nx-glass-2,
+:root[data-glass="on"] .nx-pop {
+  background: var(--nx-glass-surface-2);
+  backdrop-filter: blur(40px) saturate(140%);
+  -webkit-backdrop-filter: blur(40px) saturate(140%);
+}
+
+/* NX Scroll */
+.nx-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+.nx-scroll::-webkit-scrollbar { width: 10px; }
+.nx-scroll::-webkit-scrollbar-track { background: transparent; }
+.nx-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.nx-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255,255,255,0.18);
+  background-clip: content-box;
+}
+
+/* NX Ambient background blobs */
+.nx-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.nx-ambient::before {
+  content: '';
+  position: absolute;
+  top: -10%; left: -10%;
+  width: 40%; height: 40%;
+  border-radius: 9999px;
+  background: var(--nx-accent);
+  filter: blur(180px);
+  opacity: 0.06;
+}
+.nx-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* NX Avatar gradients */
+.nx-grad-a { background: linear-gradient(135deg, #9356e4, #7b5cf5); }
+.nx-grad-b { background: linear-gradient(135deg, #ff6b88, #ff8c5c); }
+.nx-grad-c { background: linear-gradient(135deg, #3ec98a, #5ec1ff); }
+.nx-grad-d { background: linear-gradient(135deg, #f5b454, #ff5d6c); }
+.nx-grad-e { background: linear-gradient(135deg, #b994ff, #5b8cff); }
+.nx-grad-f { background: linear-gradient(135deg, #5ec1ff, #b994ff); }
+
+/* NX Animations */
+@keyframes nx-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.nx-fade-in { animation: nx-fade-in 0.32s cubic-bezier(0.2,0.8,0.2,1) both; }
+
+@keyframes nx-wave {
+  0%, 100% { transform: scaleY(0.4); }
+  50%       { transform: scaleY(1); }
+}
+@keyframes nx-pulse-ring {
+  0%   { transform: scale(0.95); opacity: 0.65; }
+  100% { transform: scale(1.6);  opacity: 0; }
+}
+
+/* NX Rail button hover */
+.nx-rail-btn:hover {
+  background: rgba(255,255,255,0.07) !important;
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   END Design Tokens
+   ============================================================ */
+
 /* index.css (или глобальные стили) */
 
+/* Оптимизация производительности CSS */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 /* reset */
 html, body, #root {
   height: 100%;
   margin: 0;           /* важно — убирает белые полосы вокруг страницы */
-  background-color: var(--nexory-bg); /* задаём фон страницы, чтобы не просвечивала белая подложка */
+  background-color: var(--nx-canvas, #000000);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Оптимизация анимаций и трансформаций */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.will-change-auto {
+  will-change: auto;
+}
+
+/* GPU acceleration для часто анимируемых элементов */
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Оптимизация скролла */
+.smooth-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Скрытый скроллбар — скролл работает, полоса не видна */
+.custom-scrollbar {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE/Edge */
+}
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;                  /* Chrome/Safari/Opera */
+}
+
+/* Анимации для сообщений и диалогов */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes toast-progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-out-right {
+  animation: slideOutRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-out-left {
+  animation: slideOutLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Снижение repaints для статичных элементов */
+.static-element {
+  contain: layout style paint;
 }
 
 /* box sizing */
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+/* Анимации для уведомлений о друзьях */
+@keyframes slide-down {
+  from {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.95);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* ConnectionStatus — slides down from above the page (above header) */
+@keyframes connEnter {
+  from {
+    transform: translateY(calc(-100% - 4rem));
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-connEnter {
+  animation: connEnter 0.35s cubic-bezier(0.33, 1, 0.68, 1) both;
+}
+
+/* ConnectionStatus — fragment flies outward (banner breaks apart) */
+@keyframes fragmentFly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--f-tx), var(--f-ty)) rotate(var(--f-rot)) scale(0.3);
+  }
+}
+
+.animate-fragmentFly {
+  animation: fragmentFly 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-in;
+}
+
+.animate-fade-out {
+  animation: fade-out 0.3s ease-in;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+/* Анимации для переходов между страницами */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+.page-exit {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fade-out 0.3s ease-in forwards;
+}
+
+@keyframes dialogs-empty-wave-travel {
+  0% {
+    opacity: 0;
+    transform: scale(0.16);
+  }
+  8% {
+    opacity: 0.48;
+  }
+  42% {
+    opacity: 0.56;
+    transform: scale(1.42);
+  }
+  68% {
+    opacity: 0.20;
+    transform: scale(0.56);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.22);
+  }
+}
+
+@keyframes dialogs-empty-wave-core {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  14% {
+    opacity: 0.30;
+    transform: scale(1);
+  }
+  44% {
+    opacity: 0.34;
+    transform: scale(1.34);
+  }
+  74% {
+    opacity: 0.08;
+    transform: scale(0.86);
+  }
+}
+
+.dialogs-empty-wave {
+  width: 170vmax;
+  height: 170vmax;
+  border-radius: 9999px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.dialogs-empty-wave__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(0.16);
+  will-change: transform, opacity;
+  animation: dialogs-empty-wave-travel 2.4s cubic-bezier(0.22, 0.72, 0.2, 1) 5 both;
+}
+
+.dialogs-empty-wave__pulse--a {
+  background:
+    radial-gradient(circle at center, rgba(123, 92, 245, 0.36) 0%, rgba(98, 111, 255, 0.22) 26%, rgba(98, 111, 255, 0.09) 44%, rgba(98, 111, 255, 0) 68%),
+    radial-gradient(circle at center, rgba(88, 101, 242, 0) 58%, rgba(88, 101, 242, 0.32) 64%, rgba(88, 101, 242, 0) 70%);
+  mix-blend-mode: screen;
+}
+
+.dialogs-empty-wave__pulse--b {
+  background:
+    radial-gradient(circle at center, rgba(116, 83, 209, 0.30) 0%, rgba(116, 83, 209, 0.15) 34%, rgba(116, 83, 209, 0) 67%);
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  animation-delay: 120ms;
+}
+
+.dialogs-empty-wave__pulse--c {
+  background:
+    radial-gradient(circle at center, rgba(88, 101, 242, 0) 55%, rgba(88, 101, 242, 0.30) 62%, rgba(88, 101, 242, 0.08) 68%, rgba(88, 101, 242, 0) 74%);
+  filter: blur(8px);
+  mix-blend-mode: screen;
+  animation-delay: 240ms;
+}
+
+.dialogs-empty-wave__glow {
+  position: absolute;
+  width: 44%;
+  height: 44%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at center, rgba(132, 103, 255, 0.25) 0%, rgba(88, 101, 242, 0.12) 38%, rgba(88, 101, 242, 0) 74%);
+  filter: blur(46px);
+  opacity: 0;
+  transform: scale(0.72);
+  will-change: transform, opacity;
+  animation: dialogs-empty-wave-core 2.4s ease-out 5 both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialogs-empty-wave__pulse,
+  .dialogs-empty-wave__glow {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Subtle moving gradient for right info panel content */
+@keyframes info-panel-gradient-flow {
+  0% {
+    background-position: 0% 100%, 100% 0%, 0 0;
+    background-size: 170% 170%, 160% 160%, 3px 3px;
+  }
+  25% {
+    background-position: 44% 84%, 62% 14%, 0 0;
+    background-size: 180% 180%, 170% 170%, 3px 3px;
+  }
+  50% {
+    background-position: 76% 62%, 24% 34%, 0 0;
+    background-size: 188% 188%, 176% 176%, 3px 3px;
+  }
+  75% {
+    background-position: 36% 90%, 70% 10%, 0 0;
+    background-size: 180% 180%, 170% 170%, 3px 3px;
+  }
+  100% {
+    background-position: 0% 100%, 100% 0%, 0 0;
+    background-size: 170% 170%, 160% 160%, 3px 3px;
+  }
+}
+
+.info-panel-animated-gradient {
+  background-color: transparent;
+  background-image:
+    radial-gradient(122% 94% at 10% 100%, rgba(116, 83, 209, 0.108) 0%, rgba(116, 83, 209, 0) 64%),
+    radial-gradient(96% 76% at 88% 8%, rgba(88, 101, 242, 0.094) 0%, rgba(88, 101, 242, 0) 62%),
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.012) 1px, transparent 0);
+  background-size: 170% 170%, 160% 160%, 3px 3px;
+  background-position: 0% 100%, 100% 0%, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-blend-mode: normal, normal, soft-light;
+  will-change: background-position;
+  transform: translateZ(0);
+  animation: info-panel-gradient-flow 14s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .info-panel-animated-gradient {
+    animation: none;
+  }
+}
+
+/* Оптимизация для мобильных устройств */
+@media (max-width: 768px) {
+  .page-enter {
+    transform: translateX(10px);
+    animation: fade-in 0.2s ease-out forwards;
+  }
+
+  .page-exit {
+    transform: translateX(-10px);
+    animation: fade-out 0.2s ease-in forwards;
+  }
+}
+
+/* ===== Error pages (404 / 403) ===== */
+
+/* RGB rotating ring — purple (404) */
+@keyframes rgbRingSpin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-rgb-ring {
+  background: conic-gradient(
+    from 0deg,
+    #9356E4,
+    #5865f2,
+    #7453D1,
+    #00d4ff,
+    #9356E4
+  );
+  animation: rgbRingSpin 3s linear infinite;
+}
+
+/* RGB rotating ring — red (403) */
+.error-rgb-ring-red {
+  background: conic-gradient(
+    from 0deg,
+    #ed4245,
+    #ff6b6b,
+    #c93c3f,
+    #ff3e6c,
+    #ed4245
+  );
+  animation: rgbRingSpin 3s linear infinite;
+}
+
+/* Pulse ring expanding outward */
+@keyframes errorPulseRing {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+.error-pulse-ring {
+  animation: errorPulseRing 0.6s ease-out both;
+}
+
+/* Purple gradient text for error codes */
+.error-gradient-text-purple {
+  color: #9356E4;
+  text-shadow: 0 0 40px rgba(147, 86, 228, 0.3);
+}
+
+/* Glitch shake for 404 text */
+.error-glitch-active {
+  animation: glitchShake 0.2s linear;
+}
+
+@keyframes glitchShake {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-2px, 1px); }
+  40%  { transform: translate(2px, -1px); }
+  60%  { transform: translate(-1px, 2px); }
+  80%  { transform: translate(1px, -2px); }
+  100% { transform: translate(0, 0); }
 }

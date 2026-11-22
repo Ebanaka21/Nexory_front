@@ -1,70 +1,26 @@
 // src/main.tsx
-import React, { useState, useEffect } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
+import "boxicons/css/boxicons.min.css";
 import "./index.css";
-import Header from "./app/ui/Header";
-import Footer from "./app/ui/Footer";
-import StartScreen from "./components/startscreen/StartScreen";
-import AuthModal from "./components/modal/Auth.Modal";
-import type { User } from "./types/types";
-import { checkAuth, logout } from "./utils/auth";
+import App from "./App";
+import { ErrorBoundary } from "./components/errors/ErrorBoundary";
+import { registerServiceWorker } from "./utils/swRegistration";
 
-function App() {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [authModal, setAuthModal] = useState<"login" | "register" | null>(null);
+// Регистрируем Service Worker (не блокируем загрузку при ошибке)
+registerServiceWorker().catch((err) => {
+  console.warn('Service Worker registration failed:', err);
+});
 
-  useEffect(() => {
-    checkAuth()
-      .then((u) => setUser(u))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const handleLogout = async () => {
-    await logout();
-    setUser(null);
-  };
-
-  if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-white">Загрузка…</div>;
-  }
-
-  return (
-    <div className="min-h-screen bg-[#291A3D] text-white flex flex-col">
-      <Header
-        user={user}
-        onOpenLogin={() => setAuthModal("login")}
-        onOpenRegister={() => setAuthModal("register")}
-        onLogout={handleLogout}
-      />
-
-      {!user && (
-        <StartScreen
-          onOpenLogin={() => setAuthModal("login")}
-          onOpenRegister={() => setAuthModal("register")}
-        />
-      )}
-
-      {authModal && (
-        <AuthModal
-          onClose={() => setAuthModal(null)}
-          onSuccess={(u: User) => {
-            setUser(u);
-            setAuthModal(null);
-          }}
-          initialMode={authModal}
-        />
-      )}
-
-      {user && (
-        <div className="flex-1 flex items-center justify-center text-2xl">
-          Добро пожаловать, {user.username || user.name}!
-        </div>
-      )}
-
-      <Footer />
-    </div>
-  );
+const rootElement = document.getElementById("root");
+if (!rootElement) {
+  throw new Error("Root element not found");
 }
 
-ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><App /></React.StrictMode>);
+ReactDOM.createRoot(rootElement).render(
+  <React.StrictMode>
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
+  </React.StrictMode>
+);

@@ -1,5 +1,5 @@
 // src/App.tsx  (или src/app/pages/page.tsx)
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Header from "../ui/Header";
 import Chat from "../../components/chat/Chat";
 import StartScreen from "../../components/startscreen/StartScreen";
@@ -20,13 +20,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-zinc-900 text-gray-100">
-      <Header user={user} onOpenLogin={()=>setShowAuth("login")} onOpenRegister={()=>setShowAuth("register")} onLogout={()=>{ logout(); setUser(null); }} />
+      <Header user={user} onOpenLogin={()=>setShowAuth("login")} onOpenRegister={()=>setShowAuth("register")} onLogout={()=>{ void logout(); setUser(null); }} />
 
       <div className="container mx-auto p-6">
-        {user ? <Chat serverId="1" user={user.username || user.name || "anon"} /> : <StartScreen onOpenLogin={()=>setShowAuth("login")} onOpenRegister={()=>setShowAuth("register")} />}
+        {user ? <Chat user={user.username || user.name || "anon"} /> : <StartScreen onOpenLogin={()=>setShowAuth("login")} onOpenRegister={()=>setShowAuth("register")} />}
       </div>
 
-      {showAuth && <AuthModal mode={showAuth} onClose={()=>setShowAuth(null)} onSuccess={(u)=>{ setUser(u); setShowAuth(null); }} />}
+      {showAuth && <AuthModal initialMode={showAuth} onClose={()=>setShowAuth(null)} onSuccess={(u)=>{ setUser(u); setShowAuth(null); }} />}
     </div>
   );
 }

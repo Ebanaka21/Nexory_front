@@ -1,0 +1,12 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="nexoryPushGrad" x1="42" y1="58" x2="116" y2="182" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A66CFF"/>
+      <stop offset="1" stop-color="#6A46E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#0B0B12"/>
+  <text x="34" y="168" fill="url(#nexoryPushGrad)" font-family="Segoe UI, Arial, sans-serif" font-size="132" font-weight="700">N</text>
+  <text x="120" y="124" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="1">EX</text>
+  <text x="120" y="176" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="1">ORY</text>
+</svg>

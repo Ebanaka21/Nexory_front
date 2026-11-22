@@ -1,0 +1,607 @@
+/* Анимации и переходы для Nexory */
+
+/* Fade анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Scale анимации */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Slide анимации */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Shake анимация */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Pulse анимация */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulseScale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Bounce анимация */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Spin анимация */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shimmer анимация (для skeleton loading) */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Glow анимация */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(88, 101, 242, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(88, 101, 242, 0.8);
+  }
+}
+
+/* Typing indicator */
+@keyframes typingDot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Классы анимаций */
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.3s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown 0.4s ease-out forwards;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.4s ease-out forwards;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+.animate-scale-out {
+  animation: scaleOut 0.3s ease-out forwards;
+}
+
+.animate-pop-in {
+  animation: popIn 0.4s ease-out forwards;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.3s ease-out forwards;
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 0.3s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.3s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s ease-out forwards;
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.animate-pulse {
+  animation: pulse 2s infinite;
+}
+
+.animate-pulse-scale {
+  animation: pulseScale 2s infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1s infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+/* Stagger delays для списков */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+.stagger-9 { animation-delay: 0.45s; }
+.stagger-10 { animation-delay: 0.5s; }
+
+@keyframes pinnedMessageFocusPeer {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  26% {
+    transform: translateX(clamp(36px, 8vw, 132px)) scale(1.02);
+  }
+  58% {
+    transform: translateX(clamp(36px, 8vw, 132px)) scale(1.025);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pinnedMessageFocusOwn {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+  26% {
+    transform: translateX(clamp(-132px, -8vw, -36px)) scale(1.02);
+  }
+  58% {
+    transform: translateX(clamp(-132px, -8vw, -36px)) scale(1.025);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pinnedMessageGlow {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  24%, 68% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.message-pinned-focus {
+  position: relative;
+  z-index: 5;
+  isolation: isolate;
+  will-change: transform;
+}
+
+.message-pinned-focus::before {
+  content: "";
+  position: absolute;
+  inset: -10px -16px;
+  border-radius: 30px;
+  border: 1px solid rgba(143, 124, 255, 0.14);
+  background:
+    linear-gradient(90deg, rgba(58, 47, 97, 0.22), rgba(116, 83, 209, 0.28), rgba(58, 47, 97, 0.22)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+  box-shadow: 0 12px 32px rgba(116, 83, 209, 0.12);
+  pointer-events: none;
+  z-index: -1;
+  animation: pinnedMessageGlow 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.message-pinned-focus--peer {
+  animation: pinnedMessageFocusPeer 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.message-pinned-focus--own {
+  animation: pinnedMessageFocusOwn 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Переходы */
+.transition-fast {
+  transition: all 0.15s ease-out;
+}
+
+.transition-normal {
+  transition: all 0.3s ease-out;
+}
+
+.transition-slow {
+  transition: all 0.5s ease-out;
+}
+
+/* Hover эффекты */
+.hover-lift {
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.hover-scale {
+  transition: transform 0.2s ease-out;
+}
+
+.hover-scale:hover {
+  transform: scale(1.02);
+}
+
+.hover-glow {
+  transition: box-shadow 0.2s ease-out;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+}
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary, #1f1f22) 25%,
+    var(--bg-secondary, #2f3136) 50%,
+    var(--bg-tertiary, #1f1f22) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-text {
+  height: 1em;
+  margin-bottom: 0.5em;
+}
+
+.skeleton-circle {
+  border-radius: 50%;
+}
+
+.skeleton-button {
+  height: 40px;
+  border-radius: 8px;
+}
+
+/* Page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.page-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-exit-active {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+/* Modal animations */
+.modal-backdrop-enter {
+  opacity: 0;
+}
+
+.modal-backdrop-enter-active {
+  opacity: 1;
+  transition: opacity 0.2s ease-out;
+}
+
+.modal-backdrop-exit {
+  opacity: 1;
+}
+
+.modal-backdrop-exit-active {
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.modal-content-enter {
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+}
+
+.modal-content-enter-active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.modal-content-exit {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.modal-content-exit-active {
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+
+/* Banner orb float animations — translate+opacity only, no scale (scale causes blur banding) */
+@keyframes orbFloat1 {
+  0%   { transform: translate(0px, 0px);   opacity: 0.8; }
+  33%  { transform: translate(16px, -12px); opacity: 1;   }
+  66%  { transform: translate(-8px, 8px);  opacity: 0.85; }
+  100% { transform: translate(0px, 0px);   opacity: 0.8; }
+}
+@keyframes orbFloat2 {
+  0%   { transform: translate(0px, 0px);    opacity: 0.7; }
+  40%  { transform: translate(-14px, 10px); opacity: 0.95; }
+  70%  { transform: translate(10px, -8px);  opacity: 0.8; }
+  100% { transform: translate(0px, 0px);    opacity: 0.7; }
+}
+@keyframes orbFloat3 {
+  0%   { transform: translateX(-50%) translateY(0px);   opacity: 0.6; }
+  45%  { transform: translateX(-50%) translateY(-14px); opacity: 0.85; }
+  75%  { transform: translateX(-50%) translateY(6px);   opacity: 0.65; }
+  100% { transform: translateX(-50%) translateY(0px);   opacity: 0.6; }
+}
+.orb-float-1 {
+  animation: orbFloat1 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.orb-float-2 {
+  animation: orbFloat2 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+.orb-float-3 {
+  animation: orbFloat3 15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Icon swap animation — used for toggling button icons */
+@keyframes iconSwapOut {
+  0%   { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.4) rotate(-30deg); }
+}
+@keyframes iconSwapIn {
+  0%   { opacity: 0; transform: scale(0.4) rotate(30deg); }
+  60%  { transform: scale(1.15) rotate(-4deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+.icon-swap-in {
+  animation: iconSwapIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Dropdown menu — grows from button corner */
+@keyframes menuOpen {
+  0%   { opacity: 0; transform: scale(0.7); }
+  60%  { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes menuClose {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.7); }
+}
+.menu-open  { animation: menuOpen  0.18s cubic-bezier(0.34, 1.3, 0.64, 1) forwards; transform-origin: top right; }
+.menu-close { animation: menuClose 0.14s ease-in forwards; transform-origin: top right; }
+
+/* Button press */
+@keyframes btnPress {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.91); }
+  100% { transform: scale(1); }
+}
+.btn-press { animation: btnPress 0.18s ease-out; }
+
+/* Tab content fade+slide on switch */
+@keyframes tabContentIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.tab-content-in {
+  animation: tabContentIn 0.18s ease-out forwards;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

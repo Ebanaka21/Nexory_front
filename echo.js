@@ -8,7 +8,7 @@ const echo = new Echo({
     key: import.meta.env.VITE_PUSHER_APP_KEY,
     cluster: import.meta.env.VITE_PUSHER_APP_CLUSTER,
     wsHost: window.location.hostname,
-    wsPort: 6001, // порт Laravel WebSockets
+    wsPort: 8080, // порт Go-сервера
     forceTLS: false,
     disableStats: true,
 });
